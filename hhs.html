@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Important CBSE Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .box {
+      max-width: 600px;
+      margin: auto;
+      background: #1c1c1c;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    input {
+      padding: 8px;
+      width: 80%;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #submitBtn {
+      background: #00ffcc;
+      color: black;
+    }
+
+    #result, #valentine, #final {
+      display: none;
+      margin-top: 30px;
+    }
+
+    /* Valentine section only */
+    #valentine {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    #yes {
+      background: #ff2f68;
+      color: white;
+      margin-right: 30px;
+      border-radius: 30px;
+    }
+
+    #no {
+      background: #444;
+      color: white;
+      position: absolute;
+      border-radius: 30px;
+    }
+
+    small {
+      display: block;
+      font-size: 10px;
+      color: #eee;
+      margin-top: 6px;
+    }
+
+    #final h1 {
+      font-size: 42px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="quiz">
+  <h2>CBSE Class 10 Board PYQ Quiz</h2>
+
+  <p>1. What is the SI unit of electric current?</p>
+  <input placeholder="Your answer">
+
+  <p>2. Who wrote 'The Proposal'?</p>
+  <input placeholder="Your answer">
+
+  <p>3. Find the HCF of 306 and 657.</p>
+  <input placeholder="Your answer">
+
+  <p>4. What gas is released during photosynthesis?</p>
+  <input placeholder="Your answer">
+
+  <p>5. In which year did the French Revolution begin?</p>
+  <input placeholder="Your answer">
+
+  <br><br>
+  <button id="submitBtn" onclick="showResult()">Submit</button>
+</div>
+
+<div id="result" class="box">
+  <h2>🎉 Congratulations!</h2>
+  <p>You will score <b>92%</b> in CBSE Boards 2026.</p>
+  <button onclick="showValentine()">Continue</button>
+</div>
+
+<div id="valentine">
+  <h1>Zoha, will you be my Valentine? 💌</h1>
+  <br><br>
+  <button id="yes" onclick="showFinal()">YES 💖</button>
+  <button id="no">NO</button>
+  <small>no is boring</small>
+</div>
+
+<div id="final">
+  <h1>I PREFER KANYE 🥀</h1>
+  <p>I'm just kidding 😭</p>
+</div>
+
+<script>
+  function showResult() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+  }
+
+  function showValentine() {
+    document.getElementById("result").style.display = "none";
+    document.getElementById("valentine").style.display = "block";
+  }
+
+  function showFinal() {
+    document.getElementById("valentine").style.display = "none";
+    document.getElementById("final").style.display = "block";
+  }
+
+  const noBtn = document.getElementById("no");
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+</script>
+
+</body>
+</html>
